@@ -9,7 +9,7 @@
  *   fetchMeta  — async Open Graph / meta extraction (shipped; import from 'urlkit/meta')
  */
 
-export const VERSION = '0.1.0';
+export const VERSION = '1.0.0';
 
 export { normalize } from './normalize';
 export type { NormalizeOptions } from './normalize';
