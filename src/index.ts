@@ -4,7 +4,7 @@
  *
  * Public API (v1):
  *   normalize  — canonical URL form (SCR-5, shipped)
- *   validate   — RFC-3986 + safety checks (future)
+ *   validate   — scheme safety + parseability check (shipped)
  *   parse      — typed URL decomposition (future)
  *   fetchMeta  — async Open Graph / meta extraction (future)
  */
@@ -13,3 +13,6 @@ export const VERSION = '0.1.0';
 
 export { normalize } from './normalize';
 export type { NormalizeOptions } from './normalize';
+
+export { validate } from './validate';
+export type { ValidateResult, ValidateOk, ValidateFail } from './validate';

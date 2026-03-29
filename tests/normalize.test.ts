@@ -96,13 +96,13 @@ describe('normalize() — trailing slash', () => {
 
   it('preserves trailing slash when stripTrailingSlash is false', () => {
     expect(normalize('http://example.com/path/', { stripTrailingSlash: false })).toBe(
-      'http://example.com/path/',
+      'http://example.com/path/'
     );
   });
 
   it('preserves root trailing slash when stripTrailingSlash is false', () => {
     expect(normalize('http://example.com/', { stripTrailingSlash: false })).toBe(
-      'http://example.com/',
+      'http://example.com/'
     );
   });
 
@@ -117,14 +117,12 @@ describe('normalize() — trailing slash', () => {
 describe('normalize() — query params', () => {
   it('sorts query params alphabetically', () => {
     expect(normalize('http://example.com/path?z=1&a=2&m=3')).toBe(
-      'http://example.com/path?a=2&m=3&z=1',
+      'http://example.com/path?a=2&m=3&z=1'
     );
   });
 
   it('preserves a single query param unchanged', () => {
-    expect(normalize('http://example.com/path?foo=bar')).toBe(
-      'http://example.com/path?foo=bar',
-    );
+    expect(normalize('http://example.com/path?foo=bar')).toBe('http://example.com/path?foo=bar');
   });
 
   it('handles a URL with no query params', () => {
@@ -157,14 +155,12 @@ describe('normalize() — unreserved character decoding', () => {
 // ---------------------------------------------------------------------------
 describe('normalize() — fragment', () => {
   it('preserves a fragment', () => {
-    expect(normalize('http://example.com/path#section')).toBe(
-      'http://example.com/path#section',
-    );
+    expect(normalize('http://example.com/path#section')).toBe('http://example.com/path#section');
   });
 
   it('preserves a fragment alongside query params (sorted)', () => {
     expect(normalize('http://example.com/path?z=1&a=2#top')).toBe(
-      'http://example.com/path?a=2&z=1#top',
+      'http://example.com/path?a=2&z=1#top'
     );
   });
 });
@@ -175,9 +171,7 @@ describe('normalize() — fragment', () => {
 describe('normalize() — combined', () => {
   it('applies all normalizations in a single call', () => {
     // uppercase scheme+host, default port, dot segment, trailing slash, sorted params
-    expect(normalize('HTTP://EXAMPLE.COM:80/a/../b/?z=1&a=2')).toBe(
-      'http://example.com/b?a=2&z=1',
-    );
+    expect(normalize('HTTP://EXAMPLE.COM:80/a/../b/?z=1&a=2')).toBe('http://example.com/b?a=2&z=1');
   });
 
   it('is idempotent — normalizing a normalized URL returns the same string', () => {
@@ -212,7 +206,7 @@ describe('normalize() — error handling', () => {
 describe('normalize() — public API surface', () => {
   it('is exported from the package entry point (src/index)', () => {
     // Verifies the re-export in index.ts is wired correctly.
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
     const { normalize: normalizeFromIndex } = require('../src/index') as {
       normalize: typeof normalize;
     };
