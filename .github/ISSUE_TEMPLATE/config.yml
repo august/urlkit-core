@@ -1,0 +1,9 @@
+# GitHub issue chooser configuration.
+# https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository#configuring-the-template-chooser
+
+blank_issues_enabled: false
+
+contact_links:
+  - name: Question / general discussion
+    url: https://github.com/urlkit/urlkit/discussions
+    about: Ask questions and discuss ideas in GitHub Discussions instead of opening an issue.
