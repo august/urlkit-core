@@ -1,7 +1,15 @@
 /**
- * Application entry point.
- * Product scope is being defined in SCR-4.
- * Bootstrap logic will be added here once the v1 spec is locked.
+ * UrlKit — TypeScript-first URL utility library (v1).
+ * Spec: /SCR/issues/SCR-4#document-spec
+ *
+ * Public API (v1):
+ *   normalize  — canonical URL form (SCR-5, shipped)
+ *   validate   — RFC-3986 + safety checks (future)
+ *   parse      — typed URL decomposition (future)
+ *   fetchMeta  — async Open Graph / meta extraction (future)
  */
 
 export const VERSION = '0.1.0';
+
+export { normalize } from './normalize';
+export type { NormalizeOptions } from './normalize';
