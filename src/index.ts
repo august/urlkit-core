@@ -6,7 +6,7 @@
  *   normalize  — canonical URL form (SCR-5, shipped)
  *   validate   — scheme safety + parseability check (shipped)
  *   parse      — typed URL decomposition (shipped)
- *   fetchMeta  — async Open Graph / meta extraction (future)
+ *   fetchMeta  — async Open Graph / meta extraction (shipped; import from 'urlkit/meta')
  */
 
 export const VERSION = '0.1.0';
