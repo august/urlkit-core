@@ -44,7 +44,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/urlkit/core.git"
+    "url": "git+https://github.com/august/urlkit-core.git"
   },
   "devDependencies": {
     "@types/jest": "^29.5.12",
